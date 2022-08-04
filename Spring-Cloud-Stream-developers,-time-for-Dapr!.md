@@ -1,52 +1,48 @@
 # Spring Cloud Stream developers, time for Dapr!
 
-Hey, i wrote a `Spring Cloud Stream Binder for Dapr`. It's time to use `Dapr` in your `Spring Cloud Stream` application.
+Hey, I wrote a [Spring Cloud Stream Binder for Dapr](https://github.com/microsoft/spring-cloud-stream-binder-dapr)(Dapr Binder). I would like to recommand you try this `Dapr Binder` to experience [Dapr](https://docs.dapr.io)'s sidecar mode with concise programming style of [Spring Cloud Stream](https://spring.io/projects/spring-cloud-stream) to make your application decoupled from those messaging middlewares and become as thin as possible. Let's walk through my `Dapr binder` and see how to use it.
 
 ## Introduction
+This project combines `Dapr` and `Spring Cloud Stream`. For most developers, `Dapr` must have been heard long ago. 
 
-This project combines `Dapr` and `Spring Cloud Stream`.For most developers, `Dapr` must have been heard long ago. 
+First of all, `Dapr` is an event-driven, portable distributed application runtime, which provides the execution environment that distributed applications need to rely on.
 
-`Dapr` is a portable, event-driven runtime that makes it easy for any developer to build resilient, stateless and stateful applications that run on the cloud and edge and embraces the diversity of languages and developer frameworks.
+As a runtime, `Dapr` can build our microservices on the cloud or edge computing, including multiple clouds such as Microsoft, Google, Amazon, Alibaba, etc., and provides a unified API interface call for applications upward, making `Dapr` supporting different programming languages and frameworks, it can be seen that one of `Dapr`'s visions is to build our microservices through any language, any framework, and anywhere.
 
-`Dapr` provides our developers with standard APIs and pluggable and replaceable components to organize various distributed capabilities for our applications, and encapsulate these distributed capabilities as runtimes to simplify distributed application development. 
+`Dapr` also provides our developers with standard APIs and pluggable and replaceable components to organize various distributed capabilities for our applications, and encapsulate these distributed capabilities as runtimes to simplify distributed application development. 
 
-![image](https://user-images.githubusercontent.com/42743274/182792498-60c4f352-1f24-4738-b34f-c6c87a0b071a.png)
+And what `Spring Cloud Stream` actually does is to build a bridge between our application and middleware, and separate the logic of sending and receiving messages with specific middleware from the application, and these logics are ultimately provided by Binder. Binder shields the details of the underlying MQ message middleware, allowing our application to be decoupled from the specific message middleware.
 
-And `Spring Cloud Stream`, which is used to build highly scalable event-driven microservices connected to MQ in the `Spring Cloud` system.
+In addition, `Spring Cloud Stream` abstracts the MQ in the Spring Cloud system and provides a unified API for sending and receiving messages, in order to simplify the development of messages in Spring Cloud applications.
 
-![image](https://user-images.githubusercontent.com/42743274/182792539-8993cd7d-cdc8-42ae-8b25-ae95ca790edc.png)
-
-What `Spring Cloud Stream` actually does is to build a bridge between our application and middleware, and separate the logic of sending and receiving messages with specific middleware from the application, and these logics are ultimately provided by Binder.
-
-In general, our project is to implement a Binder under the `Spring Cloud Stream` system to help our Application communicate with `Dapr`.
+In general, our project is to implement a `Dapr Binder` under the `Spring Cloud Stream` system to help our Application communicate with `Dapr`.
 
 ## Focus on business logic
 
-If you ask me the greatest value `Spring Cloud Stream Dapr Binder` brings to developers, it must be able to make developers focus more on the development of business logic.
+If you ask me the greatest value `Dapr Binder` brings to developers, it must be able to make developers focus more on the development of business logic.
 
-Let me use the following picture to demonstrate the benefits that `Spring Cloud Stream Dapr Binder` brings to us.
+Let me use the following picture to demonstrate the benefits that `Dapr Binder` brings to us.
 
-![image](https://user-images.githubusercontent.com/42743274/182792592-53f29736-7850-42f1-8728-257e7771306c.png)
+<img width="985" alt="image" src="https://user-images.githubusercontent.com/42743274/182803119-e905b73c-199f-4b19-b78c-4a4e31ecb8d0.png">
 
 For an application that uses the native Kafka Client Dependency, its code will contain many parts that call the underlying client, and we need to care about how to call the underlying client. Different middleware has different calling methods.
 
-After the introduction of `Spring Cloud Stream`, the unified API provided by `SCS` and the existence of Binder corresponding to various middleware help our code and specific message middleware to be decoupled. We don't need to care how we call the underlying messaging middleware.
+After the introduction of `Spring Cloud Stream`, the unified API provided by `Spring Cloud Stream` and the existence of Binder corresponding to various middleware help our code and specific message middleware to be decoupled. We don't need to care how we call the underlying messaging middleware.
 
-On this basis, we introduce our `SCS Dapr Binder`, and we can communicate with any supported message middleware through a unified Dapr Binder, which further decouples our application and the library of specific message middleware. We don't need to care which message middleware we use to send and receive messages.
+On this basis, we introduce our `Dapr Binder`, and we can communicate with any supported message middleware through a unified `Dapr Binder`, which further decouples our application and the library of specific message middleware. We don't need to care which message middleware we use to send and receive messages.
 
-From the picture, we can see that `Spring Cloud Stream Dapr Binder` is working hard to make our application thinner and and remove some parts that are not related to our business logic from our application step by step.
+From the picture, we can see that `Dapr binder` is working hard to make our application thinner and and remove some parts that are not related to our business logic from our application step by step.
 
 So our ultimate vision and goal is to make our developers focus more on our business logic development.
 
-Finally, for Spring developers, we can use Dapr without learning new knowledge or new APIs. Through `Spring Cloud Stream Dapr Binder`, we can use Dapr and use various features of Dapr to reduce a lot of learning cost.
+Finally, for Spring developers, we can use `Dapr` without learning new knowledge or new APIs. Through `Dapr Binder`, we can use `Dapr` and use various features of `Dapr` to reduce a lot of learning cost.
 
 ## It's time to do it
 
-I will demonstrate how to use "Spring Cloud Stream Dapr Binder" to send messages to and receive messages from "Azure Event Hubs" through `Dapr`.
+I will demonstrate how to use `Spring Cloud Stream Dapr Binder` to send messages to and receive messages from [Azure Event Hubs](https://docs.microsoft.com/zh-cn/azure/event-hubs/event-hubs-about) through `Dapr`.
 
 ### Run Dapr Sidecar
-
-First, we need to prepare a yaml file to specify the `Dapr Pub/sub brokers component`. Let's take `Azure Event Hubs` as an example, the yaml files corresponding to other components can refer to [here](https://docs.dapr.io/reference/components-reference/supported-pubsub/).
+First of all, we need to prepare a yaml file to specify the `Dapr Pub/Sub brokers component`. Let's take `Azure Event Hubs` as an example, the yaml files corresponding to other components can refer to [here](https://docs.dapr.io/reference/components-reference/supported-pubsub/).
 ```yaml
 apiVersion: dapr.io/v1alpha1
 kind: Component
@@ -79,12 +75,19 @@ This command specifies:
 - the gRPC port for Dapr to listen on (default -1) with `--dapr-grpc-port 50001`
 
 ### Run Application
+First, clone this project and install it into your local.
 
-First of all, we need to introduce the maven dependency of the project.
+```shell
+git clone git@github.com:microsoft/spring-cloud-stream-binder-dapr.git
+./mvnw clean install
+```
+
+Then, we need to introduce the maven dependency of the project.
 ```xml
 <dependency>
 	<groupId>com.azure.spring</groupId>
 	<artifactId>spring-cloud-starter-stream-dapr</artifactId>
+	<version>1.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
