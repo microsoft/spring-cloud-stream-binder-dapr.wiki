@@ -75,7 +75,7 @@ This command specifies:
 - the gRPC port for Dapr to listen on (default -1) with `--dapr-grpc-port 50001`
 
 ### Run Application
-First, clone this project and install it into your local.
+First, clone this project and deploy it into your local.
 
 ```shell
 git clone git@github.com:microsoft/spring-cloud-stream-binder-dapr.git
