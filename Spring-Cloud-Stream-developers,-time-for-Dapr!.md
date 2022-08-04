@@ -1,6 +1,6 @@
 # Spring Cloud Stream developers, time for Dapr!
 
-Hey, I wrote a [Spring Cloud Stream Binder for Dapr](https://github.com/microsoft/spring-cloud-stream-binder-dapr)(Dapr Binder). I would like to recommand you try this `Dapr Binder` to experience [Dapr](https://docs.dapr.io)'s sidecar mode with concise programming style of [Spring Cloud Stream](https://spring.io/projects/spring-cloud-stream) to make your application decoupled from those messaging middlewares and become as thin as possible. Let's walk through my `Dapr binder` and see how to use it.
+Hey, I wrote a [Spring Cloud Stream Binder for Dapr](https://github.com/microsoft/spring-cloud-stream-binder-dapr)(Dapr Binder). I would like to recommand you try this `Dapr Binder` to experience [Dapr](https://docs.dapr.io)'s [sidecar mode](https://docs.dapr.io/concepts/overview/#sidecar-architecture) with concise programming style of [Spring Cloud Stream](https://spring.io/projects/spring-cloud-stream) to make your application decoupled from those messaging middlewares and become as thin as possible. Let's walk through my `Dapr binder` and see how to use it.
 
 ## Introduction
 This project combines `Dapr` and `Spring Cloud Stream`. For most developers, `Dapr` must have been heard long ago. 
