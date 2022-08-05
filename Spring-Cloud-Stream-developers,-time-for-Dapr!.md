@@ -22,9 +22,9 @@ In general, our project is to implement a `Dapr Binder` under the `Spring Cloud 
 If you ask me the greatest value `Dapr Binder` brings to developers, it must be able to make developers focus more on the development of business logic.
 
 Let me use the following picture to demonstrate the benefits that `Dapr Binder` brings to us.
-
-<img width="985" alt="image" src="https://user-images.githubusercontent.com/42743274/182803119-e905b73c-199f-4b19-b78c-4a4e31ecb8d0.png">
-
+<p align="center">
+  <img width="985" alt="image" src="https://user-images.githubusercontent.com/42743274/182803119-e905b73c-199f-4b19-b78c-4a4e31ecb8d0.png">
+</p>
 For an application that uses the native Kafka Client Dependency, its code will contain many parts that call the underlying client, and we need to care about how to call the underlying client. Different middleware has different calling methods.
 
 After the introduction of `Spring Cloud Stream`, the unified API provided by `Spring Cloud Stream` and the existence of Binder corresponding to various middleware help our code and specific message middleware to be decoupled. We don't need to care how we call the underlying messaging middleware.
@@ -34,9 +34,9 @@ On this basis, we introduce our `Dapr Binder`, and we can communicate with any s
 From the picture, we can see that `Dapr binder` is working hard to make our application thinner and and remove some parts that are not related to our business logic from our application step by step.
 
 So our ultimate vision and goal is to make our developers focus more on our business logic development.
-
-![image](https://user-images.githubusercontent.com/42743274/182814078-45fb0cdc-a2da-40ad-8a4c-ed395b692fa6.png)
-
+<p align="center">
+  <img width="500" alt="image" src="https://user-images.githubusercontent.com/42743274/182814078-45fb0cdc-a2da-40ad-8a4c-ed395b692fa6.png">
+</p>
 How did we communicate with `Dapr`? In our `Dapr Binder`, we regard the entire `Dapr Sidecar` as an MQ. When sending messages, we call `Grpc`'s Client, and when receiving messages, we create a `Grpc`'s Server and open two interfaces to monitor `Dapr`'s calls. One is to tell `Dapr`, which topics have I subscribed to, and the other is to receive messages from the subscribed topics. This is what we at `Dapr Binder` do.
 
 Finally, for Spring developers, we can use `Dapr` without learning new knowledge or new APIs. Through `Dapr Binder`, we can use `Dapr` and use various features of `Dapr` to reduce a lot of learning cost.
