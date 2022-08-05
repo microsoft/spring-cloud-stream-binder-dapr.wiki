@@ -37,7 +37,7 @@ So our ultimate vision and goal is to make our developers focus more on our busi
 
 ![image](https://user-images.githubusercontent.com/42743274/182814078-45fb0cdc-a2da-40ad-8a4c-ed395b692fa6.png)
 
-In our `Dapr Binder`, we regard the entire `Dapr Sidecar` as an MQ. When sending messages, we call Grpc's Client, and when receiving messages, we create a Grpc's Server and open two interfaces to monitor Dapr's calls. One is to tell `Dapr`, which topics have I subscribed to, and the other is to receive messages from the subscribed topics.
+How did we communicate with Dapr? In our `Dapr Binder`, we regard the entire `Dapr Sidecar` as an MQ. When sending messages, we call Grpc's Client, and when receiving messages, we create a Grpc's Server and open two interfaces to monitor Dapr's calls. One is to tell `Dapr`, which topics have I subscribed to, and the other is to receive messages from the subscribed topics. This is what we at Dapr Binder do.
 
 Finally, for Spring developers, we can use `Dapr` without learning new knowledge or new APIs. Through `Dapr Binder`, we can use `Dapr` and use various features of `Dapr` to reduce a lot of learning cost.
 
