@@ -43,7 +43,7 @@ Finally, for Spring developers, we can use `Dapr` without learning new knowledge
 
 ## It's time to do it
 
-I will demonstrate how to use `Spring Cloud Stream Dapr Binder` to send messages to and receive messages from [Azure Event Hubs](https://docs.microsoft.com/zh-cn/azure/event-hubs/event-hubs-about) through `Dapr`.
+I will demonstrate how to use `Spring Cloud Stream Dapr Binder` to send messages to and receive messages from [Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about) through `Dapr`.
 
 ### Run Dapr Sidecar
 First of all, we need to prepare a yaml file to specify the `Dapr Pub/Sub brokers component`. Let's take `Azure Event Hubs` as an example, the yaml files corresponding to other components can refer to [here](https://docs.dapr.io/reference/components-reference/supported-pubsub/).
@@ -66,7 +66,7 @@ spec:
       value: "<AZURE_STORAGE_CONTAINER_NAME>"
 ```
 
-Now we can run our `Dapr Sidecar` process.
+Now we can run our `Dapr Sidecar` process. Maybe you may not have [Dapr CLI](https://docs.dapr.io/reference/cli/cli-overview/) installed, you can refer to [here](https://docs.dapr.io/getting-started/install-dapr-cli/).
 ```shell
 dapr run --app-id dapr-sidecar --app-port 9090 --components-path ./components  --app-protocol grpc --dapr-grpc-port 50001
 ```
